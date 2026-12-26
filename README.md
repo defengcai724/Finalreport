@@ -142,11 +142,12 @@ plt.show()
 | **白底去背商品圖** | 純白背景、單隻側面橫擺、開啟反白 | `Sneaker` (90%) — **正確** | 反白後為乾淨的「黑底白鞋」，且角度與訓練集高度一致，成功精準辨識。 |
 
 ### 實測截圖對照
-| 誤判案例 (雜亂背景) | 成功案例 (白底去背 90%) |
-| :---: | :---: |
-| <img width="1833" height="496" alt="image" src="https://github.com/user-attachments/assets/21ec9ece-5a96-452c-a29a-94c01ccb73b2" />
- | <img width="1843" height="757" alt="image" src="https://github.com/user-attachments/assets/02c8ec6c-6253-4e29-9120-c2027a7ac62d" />
- |
+
+#### 1. 誤判案例（雜亂背景）
+<img width="100%" alt="誤判案例" src="https://github.com/user-attachments/assets/21ec9ece-5a96-452c-a29a-94c01ccb73b2" />
+
+#### 2. 成功案例（白底去背 90%）
+<img width="100%" alt="成功案例" src="https://github.com/user-attachments/assets/02c8ec6c-6253-4e29-9120-c2027a7ac62d" />
 
 ## 使用方式
 1. 在 Google Colab 開啟 `fashion_mnist_cnn.ipynb`。
