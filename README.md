@@ -25,6 +25,7 @@
 採用序列式（`Sequential`）卷積神經網路（CNN），共分為輸入與資料增強、兩組雙層卷積特徵提取區塊，以及全連接分類層：
 
 <img width="501" height="682" alt="image" src="https://github.com/user-attachments/assets/2c4fbe12-eb57-40eb-92e8-80c7d7dcfc88" />
+
 | 階段 | 層級 (Layer) | 關鍵設定 / 輸出形狀 | 功用說明 |
 | :--- | :--- | :--- | :--- |
 | **輸入層** | `Input` | `(28, 28, 1)` | 接收 `28×28` 灰階影像 |
