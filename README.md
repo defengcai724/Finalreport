@@ -1,1 +1,55 @@
 # 期末報告:Fashion MNIST 服飾圖像辨識系統
+本專案使用 **TensorFlow / Keras** 建立卷積神經網路（CNN）模型，對 **Fashion MNIST** 10 類服飾資料集進行圖像分類訓練，並透過 **Gradio** 部署互動式網頁辨識介面。
+
+## 專案特色
+- **CNN 深度學習架構**：結合 `Conv2D`、`BatchNormalization`、`MaxPooling2D` 與 `Dropout` 提取服飾輪廓特徵並抑制過擬合。
+- **資料增強 (Data Augmentation)**：於模型輸入層加入隨機水平翻轉、輕微旋轉與平移，提升泛化能力。
+- **訓練優化機制**：導入 `EarlyStopping` 與 `ReduceLROnPlateau` 動態調整學習率並加速收斂（`batch_size=256`, `epochs=12`）。
+- **視覺化評估**：產出訓練曲線（Accuracy / Loss）、混淆矩陣（Confusion Matrix）與分類報告。
+- **Gradio 互動式介面**：支援上傳圖片即時辨識，並內建「自動反白顏色」選項以適配白底商品圖。
+
+## 開發環境
+- **平台**：Google Colab (NVIDIA T4 GPU)
+- **框架與套件**：TensorFlow / Keras, NumPy, Matplotlib, Seaborn, Scikit-learn, Gradio, Pillow
+
+## 模型架構比較（進階 CNN vs 基礎 MLP）
+| 項目 | 基礎入門版 (MLP) | 本專案版本 (CNN) |
+| :--- | :--- | :--- |
+| **網路架構** | `Flatten` + `Dense` | `Data Augmentation` + 2 組雙層 `Conv2D` 區塊 + `BN` + `Dropout` |
+| **資料前處理** | 除以 255.0 | 除以 255.0 + 灰階通道擴充 + 即時資料增強 |
+| **評估方式** | 僅輸出 Loss / Accuracy | 訓練曲線 + 混淆矩陣 + Classification Report |
+| **應用介面** | 無 | Gradio Web UI 上傳辨識 |
+
+## 訓練結果與視覺化
+> 註：請將 Colab 產出的圖檔放入 `images/` 資料夾並對應下方檔名。
+
+### 1. 訓練曲線 (Accuracy & Loss)
+![Training Curve](images/training_curve.png)
+
+### 2. 混淆矩陣 (Confusion Matrix)
+![Confusion Matrix](images/confusion_matrix.png)
+
+## Gradio 實測與誤差分析
+在實際上傳外部圖片測試時，觀察到資料集特性（黑底白字、單一主體、特定視角）對辨識準確率的顯著影響：
+
+| 測試類型 | 圖片特徵 | 預測結果 | 分析說明 |
+| :--- | :--- | :--- | :--- |
+| **雜亂背景實拍圖** | 木地板背景、雙鞋俯視斜擺、開啟反白 | `T-shirt/top` (56%) — **誤判** | 背景雜訊縮至 `28x28` 後與主體糊在一起；且深底白鞋經反白後變成白底黑鞋，與訓練集分布相反。 |
+| **白底去背商品圖** | 純白背景、單隻側面橫擺、開啟反白 | `Sneaker` (90%) — **正確** | 反白後為乾淨的「黑底白鞋」，且角度與訓練集高度一致，成功精準辨識。 |
+
+### 實測截圖對照
+| 誤判案例 (雜亂背景) | 成功案例 (白底去背 90%) |
+| :---: | :---: |
+| ![Wrong Prediction](images/test_wrong.png) | ![Correct Prediction](images/test_correct.png) |
+
+## 使用方式
+1. 在 Google Colab 開啟 `fashion_mnist_cnn.ipynb`。
+2. 將執行階段切換為 **T4 GPU**（`執行階段` → `變更執行階段類型` → `T4 GPU`）。
+3. 依序執行各儲存格（Cell）完成套件安裝、模型訓練、評估與啟動 Gradio。
+4. 點擊輸出的 `https://xxxx.gradio.live` 公開連結即可在網頁測試。
+   - **一般白底商品照**：請勾選「自動反白顏色」。
+   - **黑底白圖 / 測試集範例**：請取消勾選「自動反白顏色」。
+
+## 結論與未來改進方向
+- 本系統成功驗證 CNN 模型在 Fashion MNIST 資料集上的分類能力，並透過 Gradio 提供直覺的測試介面。
+- **未來改進**：可導入自動去背套件（如 `rembg`）與主體置中裁切，提升一般手機實拍雜亂背景照片的辨識率。
