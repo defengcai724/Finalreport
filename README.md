@@ -109,6 +109,27 @@ plt.show()
 <img width="1189" height="390" alt="image" src="https://github.com/user-attachments/assets/927488c0-84e4-4ba9-a896-66ebc5203374" />
 
 ### 2. 混淆矩陣 (Confusion Matrix)
+
+# 2. 預測測試集並繪製混淆矩陣
+```python
+y_pred_probs = model.predict(x_test)
+y_pred = np.argmax(y_pred_probs, axis=1)
+
+cm = confusion_matrix(y_test, y_pred)
+plt.figure(figsize=(10, 8))
+sns.heatmap(
+    cm, annot=True, fmt='d', cmap='Blues',
+    xticklabels=class_names,
+    yticklabels=class_names
+)
+plt.title('Confusion Matrix (Fashion MNIST)')
+plt.xlabel('Predicted Label')
+plt.ylabel('True Label')
+plt.xticks(rotation=45)
+plt.yticks(rotation=0)
+plt.tight_layout()
+plt.show()
+```
 <img width="928" height="790" alt="image" src="https://github.com/user-attachments/assets/27287403-2d7d-4778-a4e8-3f33fc119123" />
 
 
