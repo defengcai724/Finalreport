@@ -26,7 +26,8 @@
 <img width="1189" height="390" alt="image" src="https://github.com/user-attachments/assets/927488c0-84e4-4ba9-a896-66ebc5203374" />
 
 ### 2. 混淆矩陣 (Confusion Matrix)
-![Confusion Matrix](images/confusion_matrix.png)
+<img width="928" height="790" alt="image" src="https://github.com/user-attachments/assets/27287403-2d7d-4778-a4e8-3f33fc119123" />
+
 
 ## Gradio 實測與誤差分析
 在實際上傳外部圖片測試時，觀察到資料集特性（黑底白字、單一主體、特定視角）對辨識準確率的顯著影響：
