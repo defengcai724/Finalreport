@@ -109,9 +109,9 @@ plt.show()
 <img width="1189" height="390" alt="image" src="https://github.com/user-attachments/assets/927488c0-84e4-4ba9-a896-66ebc5203374" />
 
 ### 2. 混淆矩陣 (Confusion Matrix)
-
-# 2. 預測測試集並繪製混淆矩陣
 ```python
+# 2. 預測測試集並繪製混淆矩陣
+
 y_pred_probs = model.predict(x_test)
 y_pred = np.argmax(y_pred_probs, axis=1)
 
