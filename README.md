@@ -144,7 +144,8 @@ plt.show()
 ### 實測截圖對照
 | 誤判案例 (雜亂背景) | 成功案例 (白底去背 90%) |
 | :---: | :---: |
-| ![Wrong Prediction](images/test_wrong.png) | ![Correct Prediction](images/test_correct.png) |
+| <img width="1833" height="496" alt="image" src="https://github.com/user-attachments/assets/21ec9ece-5a96-452c-a29a-94c01ccb73b2" />
+ | ![Correct Prediction](images/test_correct.png) |
 
 ## 使用方式
 1. 在 Google Colab 開啟 `fashion_mnist_cnn.ipynb`。
