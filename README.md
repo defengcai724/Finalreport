@@ -139,6 +139,11 @@ plt.show()
 ```
 <img width="928" height="790" alt="image" src="https://github.com/user-attachments/assets/27287403-2d7d-4778-a4e8-3f33fc119123" />
 
+> **圖表說明**：用來檢查模型「最容易把哪兩種衣服搞混」。
+> - **橫軸**是模型預測的類別，**縱軸**是真實的答案。
+> - **對角線數字越高（顏色越深）**代表預測正確的數量越多。
+> - **看點**：對角線以外的數字就是誤判，通常外觀相近的類別（例如 `Shirt` 襯衫、`T-shirt/top` T恤、`Pullover` 毛衣）最容易互相混淆。
+
 ### 3. 分類報告(Classification Report)
 ```python
 # 3. 印出詳細分類報告
@@ -146,6 +151,11 @@ print("\n分類報告 (Classification Report):")
 print(classification_report(y_test, y_pred, target_names=class_names))
 ```
 <img width="557" height="400" alt="image" src="https://github.com/user-attachments/assets/9deaed95-0d2d-4215-a050-f82b0fcfffcf" />
+
+> **圖表說明**：將 10 個類別的表現拆開來打分數，比只看總準確率更客觀。
+> - **Precision（精確率）**：模型猜是 A 的裡面，有多少真的都是 A（看有沒有亂猜）。
+> - **Recall（召回率）**：所有真實的 A 裡面，模型成功抓出多少（看有沒有漏掉）。
+> - **F1-score**：Precision 和 Recall 的綜合分數，越接近 1 表現越好。
 
 ## Gradio 實測與誤差分析
 在實際上傳外部圖片測試時，觀察到資料集特性（黑底白字、單一主體、特定視角）對辨識準確率的顯著影響：
