@@ -106,6 +106,10 @@ plt.tight_layout()
 plt.show()
 
 ```
+> **圖表說明**：用來觀察模型在訓練過程中是否「有在進步」。
+> - **Accuracy（準確率）**：兩條線越往上越接近 1 代表辨識越準。
+> - **Loss（損失值）**：兩條線越往下越接近 0 代表誤差越小。
+> - **看點**：如果訓練線（Train）和驗證線（Val）走向貼近，代表模型收斂穩定、沒有嚴重過擬合（Overfitting）。
 <img width="1189" height="390" alt="image" src="https://github.com/user-attachments/assets/927488c0-84e4-4ba9-a896-66ebc5203374" />
 
 ### 2. 混淆矩陣 (Confusion Matrix)
