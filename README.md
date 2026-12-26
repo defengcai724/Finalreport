@@ -24,6 +24,7 @@
 
 採用序列式（`Sequential`）卷積神經網路（CNN），共分為輸入與資料增強、兩組雙層卷積特徵提取區塊，以及全連接分類層：
 
+<img width="501" height="682" alt="image" src="https://github.com/user-attachments/assets/2c4fbe12-eb57-40eb-92e8-80c7d7dcfc88" />
 | 階段 | 層級 (Layer) | 關鍵設定 / 輸出形狀 | 功用說明 |
 | :--- | :--- | :--- | :--- |
 | **輸入層** | `Input` | `(28, 28, 1)` | 接收 `28×28` 灰階影像 |
@@ -33,7 +34,7 @@
 | **展平層** | `Flatten` | `7×7×64` → `3,136` | 將二維特徵圖攤平為一維向量 |
 | **分類層** | `Dense` → `BatchNormalization` → `Dropout` | `128` 神經元 (`relu`)、Dropout `0.4` | 整合特徵進行高維度非線性組合 |
 | **輸出層** | `Dense` | `10` 神經元 (`softmax`) | 輸出 10 個服飾類別的預測機率分布 |
-<img width="501" height="682" alt="image" src="https://github.com/user-attachments/assets/2c4fbe12-eb57-40eb-92e8-80c7d7dcfc88" />
+
 
 ## 訓練結果與視覺化
 
