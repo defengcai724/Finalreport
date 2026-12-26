@@ -24,7 +24,8 @@
 > 註：請將 Colab 產出的圖檔放入 `images/` 資料夾並對應下方檔名。
 
 ### 1. 訓練曲線 (Accuracy & Loss)
-![Training Curve](images/training_curve.png)
+![Training Curve](<img width="1189" height="390" alt="image" src="https://github.com/user-attachments/assets/927488c0-84e4-4ba9-a896-66ebc5203374" />
+)
 
 ### 2. 混淆矩陣 (Confusion Matrix)
 ![Confusion Matrix](images/confusion_matrix.png)
