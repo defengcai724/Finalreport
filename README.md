@@ -1,5 +1,5 @@
 # 期末報告:Fashion MNIST 服飾圖像辨識系統
-本專案使用 **TensorFlow / Keras** 建立卷積神經網路（CNN）模型，對 **Fashion MNIST** 10 類服飾資料集進行圖像分類訓練，並透過 **Gradio** 部署互動式網頁辨識介面。
+使用 **TensorFlow / Keras** 建立卷積神經網路（CNN）模型，對 **Fashion MNIST** 10 類服飾資料集進行圖像分類訓練，並透過 **Gradio** 部署互動式網頁辨識介面。
 
 ## 專案特色
 - **CNN 深度學習架構**：結合 `Conv2D`、`BatchNormalization`、`MaxPooling2D` 與 `Dropout` 提取服飾輪廓特徵並抑制過擬合。
@@ -19,6 +19,21 @@
 | **資料前處理** | 除以 255.0 | 除以 255.0 + 灰階通道擴充 + 即時資料增強 |
 | **評估方式** | 僅輸出 Loss / Accuracy | 訓練曲線 + 混淆矩陣 + Classification Report |
 | **應用介面** | 無 | Gradio Web UI 上傳辨識 |
+
+## 模型分層架構 (Model Architecture)
+
+採用序列式（`Sequential`）卷積神經網路（CNN），共分為輸入與資料增強、兩組雙層卷積特徵提取區塊，以及全連接分類層：
+
+| 階段 | 層級 (Layer) | 關鍵設定 / 輸出形狀 | 功用說明 |
+| :--- | :--- | :--- | :--- |
+| **輸入層** | `Input` | `(28, 28, 1)` | 接收 `28×28` 灰階影像 |
+| **資料增強** | `RandomFlip` / `RandomRotation` / `RandomTranslation` | 水平翻轉、旋轉 ±5%、平移 ±5% | 僅在訓練階段啟用，增加資料多樣性、避免過擬合 |
+| **卷積區塊 1** | `Conv2D` × 2 → `BatchNormalization` → `MaxPooling2D` → `Dropout` | 32 filters (`3×3`, `relu`, `same`)、池化 `2×2`、Dropout `0.25` | 提取基礎邊緣與輪廓特徵，並將特徵圖尺寸縮小為 `14×14` |
+| **卷積區塊 2** | `Conv2D` × 2 → `BatchNormalization` → `MaxPooling2D` → `Dropout` | 64 filters (`3×3`, `relu`, `same`)、池化 `2×2`、Dropout `0.25` | 提取更抽象的服飾形狀與局部紋理，尺寸縮小為 `7×7` |
+| **展平層** | `Flatten` | `7×7×64` → `3,136` | 將二維特徵圖攤平為一維向量 |
+| **分類層** | `Dense` → `BatchNormalization` → `Dropout` | `128` 神經元 (`relu`)、Dropout `0.4` | 整合特徵進行高維度非線性組合 |
+| **輸出層** | `Dense` | `10` 神經元 (`softmax`) | 輸出 10 個服飾類別的預測機率分布 |
+<img width="501" height="682" alt="image" src="https://github.com/user-attachments/assets/2c4fbe12-eb57-40eb-92e8-80c7d7dcfc88" />
 
 ## 訓練結果與視覺化
 
