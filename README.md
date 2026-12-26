@@ -132,6 +132,13 @@ plt.show()
 ```
 <img width="928" height="790" alt="image" src="https://github.com/user-attachments/assets/27287403-2d7d-4778-a4e8-3f33fc119123" />
 
+### 3. 分類報告(Classification Report)
+```python
+# 3. 印出詳細分類報告
+print("\n分類報告 (Classification Report):")
+print(classification_report(y_test, y_pred, target_names=class_names))
+```
+<img width="557" height="400" alt="image" src="https://github.com/user-attachments/assets/9deaed95-0d2d-4215-a050-f82b0fcfffcf" />
 
 ## Gradio 實測與誤差分析
 在實際上傳外部圖片測試時，觀察到資料集特性（黑底白字、單一主體、特定視角）對辨識準確率的顯著影響：
