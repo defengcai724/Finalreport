@@ -23,7 +23,7 @@
 ## 訓練結果與視覺化
 
 ### 1. 訓練曲線 (Accuracy & Loss)
-(<img width="1189" height="390" alt="image" src="https://github.com/user-attachments/assets/927488c0-84e4-4ba9-a896-66ebc5203374" />)
+<img width="1189" height="390" alt="image" src="https://github.com/user-attachments/assets/927488c0-84e4-4ba9-a896-66ebc5203374" />
 
 ### 2. 混淆矩陣 (Confusion Matrix)
 ![Confusion Matrix](images/confusion_matrix.png)
