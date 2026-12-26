@@ -21,7 +21,51 @@
 | **應用介面** | 無 | Gradio Web UI 上傳辨識 |
 
 ## 模型分層架構 (Model Architecture)
+```python
+# 資料增強層：隨機水平翻轉、輕微旋轉與平移
+data_augmentation = models.Sequential([
+    layers.RandomFlip("horizontal"),
+    layers.RandomRotation(0.05),
+    layers.RandomTranslation(0.05, 0.05),
+], name="data_augmentation")
 
+# 建立 CNN 架構
+model = models.Sequential([
+    layers.Input(shape=(28, 28, 1)),
+    data_augmentation,
+
+    # 卷積區塊 1
+    layers.Conv2D(32, (3, 3), activation='relu', padding='same'),
+    layers.BatchNormalization(),
+    layers.Conv2D(32, (3, 3), activation='relu', padding='same'),
+    layers.BatchNormalization(),
+    layers.MaxPooling2D((2, 2)),
+    layers.Dropout(0.25),
+
+    # 卷積區塊 2
+    layers.Conv2D(64, (3, 3), activation='relu', padding='same'),
+    layers.BatchNormalization(),
+    layers.Conv2D(64, (3, 3), activation='relu', padding='same'),
+    layers.BatchNormalization(),
+    layers.MaxPooling2D((2, 2)),
+    layers.Dropout(0.25),
+
+    # 攤平與分類層
+    layers.Flatten(),
+    layers.Dense(128, activation='relu'),
+    layers.BatchNormalization(),
+    layers.Dropout(0.4),
+    layers.Dense(10, activation='softmax')
+])
+
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+model.summary()
+```
 採用序列式（`Sequential`）卷積神經網路（CNN），共分為輸入與資料增強、兩組雙層卷積特徵提取區塊，以及全連接分類層：
 
 <img width="501" height="682" alt="image" src="https://github.com/user-attachments/assets/2c4fbe12-eb57-40eb-92e8-80c7d7dcfc88" />
