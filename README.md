@@ -174,7 +174,7 @@ print(classification_report(y_test, y_pred, target_names=class_names))
 <img width="100%" alt="成功案例" src="https://github.com/user-attachments/assets/02c8ec6c-6253-4e29-9120-c2027a7ac62d" />
 
 ## 使用方式
-1. 在 Google Colab 開啟 `fashion_mnist_cnn.ipynb`。
+1. 在 Google Colab 開啟 `Finalreport.ipynb`。
 2. 將執行階段切換為 **T4 GPU**（`執行階段` → `變更執行階段類型` → `T4 GPU`）。
 3. 依序執行各儲存格（Cell）完成套件安裝、模型訓練、評估與啟動 Gradio。
 4. 點擊輸出所傳的公開連結即可在網頁測試。
